@@ -1,15 +1,12 @@
-// First, we need to grab those HTML elements we just created.
-
 // --- 1. DOM SELECTORS ---
 const taskInput = document.getElementById("taskInput");
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
 const paginationControls = document.getElementById("paginationControls"); // NEW
 
-// --- 2. DATA STATE (The Brain) ---
+// --- 2. DATA STATE ---
 let tasks = JSON.parse(localStorage.getItem("savedTasks")) || [];
 
-// NEW: Pagination State
 let currentPage = 1;
 const tasksPerPage = 5;
 
@@ -63,7 +60,6 @@ const renderTasks = () => {
     // 1. SAVE THE DATA TO LOCAL STORAGE FIRST
     localStorage.setItem("savedTasks", JSON.stringify(tasks));
 
-    // Clear the current visual list so we don't get duplicates
     taskList.innerHTML = "";
 
     // --- PAGINATION MATH ---
