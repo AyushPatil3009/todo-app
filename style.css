@@ -1,0 +1,37 @@
+/* style.css */
+
+/* Smooth out all transitions for a premium feel */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Base styling for our custom cards */
+.custom-card {
+    border: none;
+    border-radius: 12px;
+    transition: all 0.3s ease-in-out;
+    background-color: #ffffff;
+}
+
+/* The Hover Effect: Lift up and increase shadow */
+.post-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+    border-top: 4px solid #0d6efd; /* Bootstrap Primary Blue accent */
+}
+
+/* Ensure the card content flexes properly */
+.post-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Keep post bodies a uniform size so the grid stays neat */
+.post-card .card-text {
+    flex-grow: 1;
+    color: #6c757d;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Limit to 3 lines of text */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
