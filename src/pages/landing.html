@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Landing Page</title>
+    <link href="../../dist/output.css" rel="stylesheet">
+
+    <script src="../js/ui-components.js"></script>
+</head>
+
+<body class="m-0 p-0 bg-white">
+    <header class="w-full bg-white font-sans">
+  
+        <div class="max-w-7xl mx-auto px-4 py-5 flex justify-between items-center">
+            
+            <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2">
+                <img src="\src\assets\images\Group 938.png" alt="Epic Grocery Logo" class="w-8 h-8">
+                <span class="text-xl font-bold text-gray-900"><img src="\src\assets\images\logo.png"></span>
+            </div>
+            <div class="hidden md:flex items-center gap-2 text-gray-500">
+                <img src="\src\assets\images\delivery.svg" alt="Delivery" class="w-5 h-5">
+                <span class="text-sm">Free Delivery All Over UK*</span>
+            </div>
+            </div>
+
+            <div class="flex-1 max-w-2xl mx-8">
+            <div class="flex items-center bg-surface-search rounded-md px-4 py-3">
+                <input 
+                type="text" 
+                placeholder="What are you looking for ?" 
+                class="w-full bg-transparent outline-none text-sm text-gray-600 placeholder-gray-400"
+                >
+                <button>
+                <img src="\src\assets\images\search.svg" alt="Search" class="w-5 h-5">
+                </button>
+            </div>
+            </div>
+
+            <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2 cursor-pointer">
+                <span class="text-sm font-medium">My Cart(0)</span>
+                <img src="\src\assets\images\group 879.svg" alt="Cart" class="w-6 h-6">
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer">
+                <img src="\src\assets\images\group 755.svg" alt="Login" class="w-5 h-5">
+                <span class="text-sm font-medium">Login</span>
+            </div>
+            </div>
+
+        </div>
+
+        <nav class="w-full bg-nav-dark text-white">
+            <div class="max-w-7xl mx-auto flex justify-between items-center h-14 text-sm">
+            
+        <div class="relative flex items-center bg-black/20 px-4 py-2 rounded w-48">
+    
+            <select id="category-select" class="appearance-none bg-transparent w-full text-white text-sm font-medium cursor-pointer outline-none pr-6 z-10 focus:ring-0">
+                <option value="all" class="text-gray-900">All Categories</option>
+                <option value="fruits" class="text-gray-900">Fresh Fruits</option>
+                <option value="veg" class="text-gray-900">Vegetables</option>
+            </select>
+
+            <span id="arrow-down" class="absolute right-4 pointer-events-none z-0 text-white">
+                <i class="fa fa-angle-down"></i>
+            </span>
+
+            <span id="arrow-up" class="absolute right-4 pointer-events-none z-0 text-white hidden">
+                <i class="fa fa-angle-up"></i>
+            </span>
+
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+            
+            const catSelect = document.getElementById('category-select');
+            const arrowDown = document.getElementById('arrow-down');
+            const arrowUp = document.getElementById('arrow-up');
+
+            if (catSelect && arrowDown && arrowUp) {
+                
+                // 1. Menu Opens (Gains focus) -> Show UP arrow
+                catSelect.addEventListener('focus', () => {
+                    arrowDown.classList.add('hidden');
+                    arrowUp.classList.remove('hidden');
+                });
+
+                // 2. Menu Closes (User clicks somewhere else) -> Show DOWN arrow
+                catSelect.addEventListener('blur', () => {
+                    arrowUp.classList.add('hidden');
+                    arrowDown.classList.remove('hidden');
+                });
+
+                // 3. User picks an option -> Force menu to close
+                catSelect.addEventListener('change', () => {
+                    // By blurring the select manually, it forces the 'blur' event above to run,
+                    // flipping the arrow immediately after a choice is made!
+                    catSelect.blur(); 
+                });
+                
+            }
+        });
+        </script>
+
+
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="landing.html" class="text-brand-yellow hover:text-brand-green  transition-colors">Home</a>
+                <a href="listing.html" class="hover:text-brand-green transition-colors">New Products</a>
+                <a href="search.html" class="hover:text-brand-green transition-colors">Search</a>
+                <a href="product.html" class="hover:text-brand-green transition-colors">Product Details</a>
+            </div>
+
+            <div class="flex items-center gap-2 pr-4">
+                <span class="text-gray-300">Delivery to</span>
+                <div class="flex items-center gap-1 font-medium">
+                <img src="\src\assets\images\union.svg" alt="Location" class="w-4 h-4">
+                <span>Berkshire, RG42 3DH</span>
+                </div>
+            </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="w-full bg-surface-banner py-16 px-4 relative overflow-hidden">
+    <div id="hero-content-wrapper" class="max-w-7xl mx-auto flex justify-between items-center relative z-10 transition-opacity duration-300">
+        
+        <div class="max-w-xl">
+            <h6 id="hero-discount" class="text-brand-green uppercase mb-4 font-medium">
+                Save Upto 30%
+            </h6>
+            <h1 id="hero-title" class="text-5xl md:text-6xl font-bold text-gray-900 leading-[1.1] mb-6">
+                Amazing <br> Grocery deals
+            </h1>
+            <p id="hero-desc" class="mb-8 text-gray-600 max-w-md">
+                10% certified-organic mix of fruit and veggies. Perfect for weekly cooking and snacking!
+            </p>
+            <button class="bg-brand-green hover:bg-green-700 text-white px-8 py-3 rounded-md font-medium transition-colors cursor-pointer">
+                Shop Now
+            </button>
+        </div>
+
+        <div class="hidden md:block h-100 lg:right-0 absolute right-0 bottom-0">
+            <span class="block w-full h-full right-0">
+                <img id="hero-image" src="\src\assets\images\ewrwr 1.svg" class="w-full h-full object-contain">
+            </span>
+        </div>
+    </div>
+
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-6 z-20">
+        
+        <button id="hero-prev" class="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-400 hover:border-brand-green hover:text-brand-green transition-colors cursor-pointer shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+
+        <div class="flex gap-2">
+            <div data-index="0" class="hero-dot w-3 h-3 rounded-full bg-brand-green cursor-pointer transition-colors"></div>
+            <div data-index="1" class="hero-dot w-3 h-3 rounded-full border border-gray-400 bg-white cursor-pointer transition-colors"></div>
+            <div data-index="2" class="hero-dot w-3 h-3 rounded-full border border-gray-400 bg-white cursor-pointer transition-colors"></div>
+        </div>
+
+        <button id="hero-next" class="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-400 hover:border-brand-green hover:text-brand-green transition-colors cursor-pointer shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </div>
+    </section>
+
+    <section class="w-full py-16 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="grid grid-cols-3 items-center mb-10">
+                <!-- Column 1: Empty placeholder to push the center -->
+                <div></div>
+
+                <!-- Column 2: Centered Heading -->
+                <h3 class="text-gray-900 text-center">Popular Categories</h3>
+            </div>
+
+            <div id="category-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Summer Offer 20% Off -->
+    <section class="w-full py-10 px-4 bg-white">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+    
+        <div class="relative rounded-md p-8 sm:p-12 h-64 flex flex-col justify-center overflow-hidden">
+        
+        <img src="\src\assets\images\Rectangle 111.svg" alt="Fruits Background" class="absolute inset-0 w-full h-full object-cover z-0">
+
+        <div class="relative z-10 w-[70%] sm:w-[60%]">
+            <p class="text-brand-green text-sm font-medium mb-2">Summer Offer 20% Off</p>
+            <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">Fresh Fruits Big Sale</h3>
+            <button class="bg-brand-green hover:bg-green-700 text-white px-6 py-2 rounded font-medium cursor-pointer">Shop Now</button>
+        </div>
+
+    </div>
+
+    <div class="relative rounded-md p-8 sm:p-12 h-64 flex flex-col justify-center overflow-hidden">
+      
+        <img src="\src\assets\images\Rectangle 161.svg" alt="Vegetables Background" class="absolute inset-0 w-full h-full object-cover z-0">
+
+        <div class="relative z-10 w-[70%] sm:w-[60%]">
+            <p class="text-brand-green text-sm font-medium mb-2">Fresh Farm Products 40% Off</p>
+            <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">Vegetable Big Sale</h3>
+            <button class="bg-brand-green hover:bg-green-700 text-white px-6 py-2 rounded font-medium cursor-pointer">Shop Now</button>
+        </div>
+
+    </div>
+    </section>
+
+    <!-- Top selling items -->
+    <section class="w-full py-12 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="text-center mb-10 relative">
+            <h3 class="text-3xl font-bold text-gray-900">Top selling items</h3>
+            <p class="text-gray-500 text-sm mt-2">Available at best prices</p>
+            
+            <div class="hidden md:flex gap-4 absolute right-0 top-2">
+                <button id="top-selling-prev" class="text-gray-400 hover:text-gray-900 text-2xl">←</button>
+                <button id="top-selling-next" class="text-brand-green text-2xl">→</button>
+            </div>
+            </div>
+
+            <div id="top-selling-viewport" class="overflow-hidden">
+                <div id="top-selling-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="w-full py-12 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="text-center mb-10 relative">
+            <h3 class="text-3xl font-bold text-gray-900">Featured Products</h3>
+            <p class="text-gray-500 text-sm mt-2">Available at best prices</p>
+            
+            <div class="hidden md:flex gap-4 absolute right-0 top-2">
+                <button id="featured-prev" class="text-gray-400 hover:text-gray-900 text-2xl">←</button>
+                <button id="featured-next" class="text-brand-green text-2xl">→</button>
+            </div>
+            </div>
+
+            <div id="featured-viewport" class="overflow-hidden">
+                <div id="featured-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3 cards section -->
+    <section class="w-full py-12 px-4 bg-white">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="bg-[#e9efff] rounded-lg p-8 flex flex-col items-center text-center hover:shadow-md transition-shadow cursor-pointer">
+            <img src="\src\assets\images\cake.svg" alt="Daily Staples" class="h-32 object-contain mb-6">
+            <h4 class="text-xl font-bold text-gray-900 mb-2">Your Daily Staples</h4>
+            <p class="text-sm text-gray-600 mb-6">Authentic Masalas for the Authentic Taste</p>
+            <button class="bg-white border border-gray-300 hover:border-gray-800 text-gray-900 px-8 py-2 rounded text-sm font-bold transition-colors">Shop Now</button>
+            </div>
+
+            <div class="bg-[#e3f4e1] rounded-lg p-8 flex flex-col items-center text-center hover:shadow-md transition-shadow cursor-pointer">
+            <img src="\src\assets\images\sweet.svg" alt="Desserts & Sweets" class="h-32 object-contain mb-6">
+            <h4 class="text-xl font-bold text-gray-900 mb-2">Desserts & Sweets</h4>
+            <p class="text-sm text-gray-600 mb-6">Authentic Masalas for the Authentic Taste</p>
+            <button class="bg-white border border-gray-300 hover:border-gray-800 text-gray-900 px-8 py-2 rounded text-sm font-bold transition-colors">Shop Now</button>
+            </div>
+
+            <div class="bg-[#fef2dc] rounded-lg p-8 flex flex-col items-center text-center hover:shadow-md transition-shadow cursor-pointer">
+            <img src="\src\assets\images\grocery.svg" alt="Dairy Products" class="h-32 object-contain mb-6">
+            <h4 class="text-xl font-bold text-gray-900 mb-2">Dairy Products</h4>
+            <p class="text-sm text-gray-600 mb-6">Authentic Masalas for the Authentic Taste</p>
+            <button class="bg-white border border-gray-300 hover:border-gray-800 text-gray-900 px-8 py-2 rounded text-sm font-bold transition-colors">Shop Now</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- deals of the week cards 5-5 -->
+    <section class="w-full py-12 px-4 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="text-center mb-10 relative">
+            <h3 class="text-3xl font-bold text-gray-900">Deals Of The Weeks</h3>
+            <p class="text-gray-500 text-sm mt-2">Recently added our store</p>
+            
+            </div>
+
+            <div id="deals-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"></div>
+
+        </div>
+    </section>
+
+    <!-- service banner -->
+    <section class="w-full py-16 px-4 bg-surface-banner">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <div class="pr-0 lg:pr-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                We are at <span class="text-brand-green">your service</span>
+            </h2>
+            <p class="text-gray-600 mb-10 leading-relaxed text-sm md:text-base">
+                A came with the passion to offer ethnic, high-quality Indian and English grocery items at competitive prices, which will not only make you want to buy from us but also stay with us as a regular customer.
+            </p>
+            
+            <div class="flex items-center gap-8 md:gap-12">
+                
+                <div class="flex flex-col items-center text-center gap-2">
+                <img src="\src\assets\images\box.png" alt="Products" class="h-10">
+                <span class="text-[11px] font-medium text-gray-600">10,000+ Products</span>
+                </div>
+                
+                <div class="flex flex-col items-center text-center gap-2">
+                <img src="\src\assets\images\brand.png" alt="Brands" class="h-10">
+                <span class="text-[11px] font-medium text-gray-600">3000+ Brands</span>
+                </div>
+                
+                <div class="flex flex-col items-center text-center gap-2">
+                <img src="\src\assets\images\live.png" alt="Chat" class="h-10">
+                <span class="text-[11px] font-medium text-gray-600">24*7 online chat support</span>
+                </div>
+
+            </div>
+            </div>
+
+            <div>
+            <img src="\src\assets\images\frame.png" alt="Delivery Service" class="w-full h-auto object-contain">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- discount cards section -->
+    <section class="w-full py-8 px-4 bg-white">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="relative rounded-md p-8 sm:p-12 h-72 flex flex-col justify-center overflow-hidden">
+            <img src="\src\assets\images\m3.svg" alt="Spices" class="absolute inset-0 w-full h-full object-cover z-0">
+            <div class="relative z-10 w-[70%] sm:w-[60%]">
+                <p class="text-brand-green text-sm font-medium mb-2">Spicy Foods</p>
+                <h3 class="text-3xl font-bold text-gray-900 mb-2">Save 35% OFF</h3>
+                <p class="text-gray-600 text-sm mb-6">Available at best prices</p>
+                <button class="bg-brand-yellow hover:bg-yellow-500 text-white px-6 py-2 rounded font-medium cursor-pointer transition-colors">Shop Now</button>
+            </div>
+            </div>
+
+            <div class="relative rounded-md p-8 sm:p-12 h-72 flex flex-col justify-center overflow-hidden">
+            <img src="\src\assets\images\m2.svg" alt="Herbs" class="absolute inset-0 w-full h-full object-cover z-0">
+            
+            <div class="relative z-10 w-[70%] sm:w-[60%]">
+                <p class="text-brand-green text-sm font-medium mb-2">Natural Beauty</p>
+                <h3 class="text-3xl font-bold text-gray-900 mb-2">Save 25% OFF</h3>
+                <p class="text-gray-600 text-sm mb-6">Available at best prices</p>
+                <button class="bg-brand-green hover:bg-green-700 text-white px-6 py-2 rounded font-medium cursor-pointer transition-colors">Shop Now</button>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- offer section -->
+    <section class="w-full py-8 px-4 bg-white">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="relative rounded-md p-8 sm:p-16 h-80 flex flex-col justify-center overflow-hidden bg-[#f8f9fa]">
+        <img src="\src\assets\images\m1.svg" alt="Black Friday" class="absolute inset-0 w-full h-full object-cover z-0">
+        
+        <div class="relative z-10 w-[80%] md:w-[40%]">
+            <p class="text-brand-green text-sm font-medium mb-2">Black Friday! offer</p>
+            <h3 class="text-4xl md:text-5xl font-bold text-gray-900 mb-2 leading-tight">Sale 50% OFF</h3>
+            <p class="text-gray-600 text-sm mb-6">Available at best prices</p>
+            <button class="bg-brand-green hover:bg-green-700 text-white px-8 py-3 rounded font-medium cursor-pointer transition-colors">Shop Now</button>
+        </div>
+        </div>
+
+    </div>
+    </section>
+
+    <!-- why shop with us section -->
+    <section class="w-full py-16 px-4 bg-white">
+    <div class="max-w-7xl mx-auto">
+        <h3 class="text-2xl font-bold text-center text-gray-900 mb-12">Why Shop With Us?</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <div class="flex items-center gap-4">
+            <img src="\src\assets\images\delivery.svg" alt="Free Delivery" class="w-10 h-10 object-contain">
+            <div>
+            <h4 class="text-sm font-bold text-gray-900 mb-1">Free Delivery</h4>
+            <p class="text-xs text-gray-500">When you spend over £50!</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <img src="\src\assets\images\info.svg" alt="Shipping Info" class="w-10 h-10 object-contain">
+            <div>
+            <h4 class="text-sm font-bold text-gray-900 mb-1">Shipping Info</h4>
+            <p class="text-xs text-gray-500">Fast Service*</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <img src="\src\assets\images\loyalty.svg" alt="Loyalty Scheme" class="w-10 h-10 object-contain">
+            <div>
+            <h4 class="text-sm font-bold text-gray-900 mb-1">Loyalty Scheme</h4>
+            <p class="text-xs text-gray-500">Earn Points With an Account</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <img src="\src\assets\images\contact.svg" alt="Contact Us" class="w-10 h-10 object-contain">
+            <div>
+            <h4 class="text-sm font-bold text-gray-900 mb-1">Contact Us</h4>
+            <p class="text-xs text-gray-500">Here to Help</p>
+            </div>
+        </div>
+
+        </div>
+    </div>
+    </section>
+
+    <!-- scooter boy section  -->
+    <style>
+        @keyframes scooterRide {
+            0% {
+                left: 1rem; /* left-4 */
+            }
+            100% {
+                left: calc(100% - 5rem); /* move to right side */
+            }
+        }
+        
+        .scooter-animate {
+            animation: scooterRide 2s ease-in-out forwards !important;
+        }
+    </style>
+    <div class="w-full relative h-6 bg-[#1a1a1a] flex items-center justify-center mt-12">
+        <div class="w-full border-t border-dashed border-gray-500 mx-4"></div>
+        <img id="scooter-img" src="\src\assets\images\scooter.svg" alt="Delivery Scooter" class="absolute left-4 bottom-0 h-20 z-10 hidden sm:block cursor-pointer transition-all" onmouseover="animateScooter()" onclick="animateScooter()">
+    </div>
+    <script>
+        function animateScooter() {
+            const scooter = document.getElementById('scooter-img');
+            // Remove animation class if it exists to reset it
+            scooter.classList.remove('scooter-animate');
+            // Trigger reflow to restart animation
+            void scooter.offsetWidth;
+            // Add animation class
+            scooter.classList.add('scooter-animate');
+        }
+    </script>
+
+    <!-- footer part -->
+    <footer class="w-full bg-[#f8f9fa] pt-16 pb-8 px-4">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        
+        <div class="flex flex-col gap-4">
+            <h4 class="text-sm font-bold text-gray-900 uppercase mb-2">Information</h4>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Store Location</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Term & Conditions</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Sitemap</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Contact Us</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Refunds & Returns</a>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <h4 class="text-sm font-bold text-gray-900 uppercase mb-2">About Us</h4>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Our Story</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">General Enquiries</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Contact Us</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">FAQs</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Terms & Conditions</a>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <h4 class="text-sm font-bold text-gray-900 uppercase mb-2">Shop</h4>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">All Products</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Special Offers</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Brands</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Grocery</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Daily Needs</a>
+        </div>
+
+        <div>
+            <h4 class="text-sm font-bold text-gray-900 uppercase mb-4">Newsletter</h4>
+            <p class="text-xs text-gray-500 mb-4">Register now to get updates on promotions & coupons</p>
+            
+            <div class="flex border border-gray-300 rounded overflow-hidden mb-6">
+            <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-2 text-sm outline-none bg-white">
+            <button class="bg-[#1a1a1a] hover:bg-brand-green text-white px-4 py-2 text-sm font-bold transition-colors cursor-pointer">Subscribe</button>
+            </div>
+
+            <div class="flex gap-4">
+            <img src="\src\assets\images\Fb.svg" alt="Facebook" class="w-4 h-4 cursor-pointer hover:opacity-75">
+            <img src="\src\assets\images\instagram.svg" alt="Instagram" class="w-4 h-4 cursor-pointer hover:opacity-75">
+            <img src="\src\assets\images\Youtube.svg" alt="YouTube" class="w-4 h-4 cursor-pointer hover:opacity-75">
+            <img src="\src\assets\images\linkedin.svg" alt="LinkedIn" class="w-4 h-4 cursor-pointer hover:opacity-75">
+            </div>
+        </div>
+
+        </div>
+
+        <div class="border-t border-gray-200 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-[11px] text-gray-500">
+            <strong class="text-gray-900">Epic Grocery</strong> 2021. All Rights Reserved
+        </p>
+        
+        <div class="flex items-center gap-2">
+            <span class="text-[11px] text-gray-500 mr-2">We Use Secure Payment Processing Methods</span>
+            <img src="\src\assets\images\pay-visa.svg" alt="Visa" class="h-4">
+            <img src="\src\assets\images\pay-mastercard.svg" alt="Mastercard" class="h-4">
+            <img src="\src\assets\images\pay-apple.svg" alt="Apple Pay" class="h-4">
+            <img src="\src\assets\images\pay-amex.svg" alt="Amex" class="h-4">
+        </div>
+        </div>
+
+    </div>
+    </footer>
+
+    <script>
+        // 1. THE DATA ARRAY (Like a JSON response from a database)
+        const categoriesData = [
+            { name: "Fresh Vegetables", icon: "🍎", isNew: false },
+            { name: "Pure Rice", icon: "🍚", isNew: false },
+            { name: "Groceries", icon: "🛒", isNew: false },
+            { name: "Flours, Grains & Atta", icon: "🌾", isNew: true },
+            { name: "Dry Fruits & Nuts", icon: "🥜", isNew: false },
+            { name: "Healthy Snacks", icon: "🥨", isNew: false }
+        ];
+
+        // 2. GET THE CONTAINER
+        const gridContainer = document.getElementById('category-grid');
+
+        // 3. THE RENDER LOOP
+        // We map over the data and return an HTML string for each item
+        const renderCategories = () => {
+            
+            const cardsHTML = categoriesData.map(category => {
+            
+            // Conditional rendering for the "New" badge
+            const badgeHTML = category.isNew 
+                ? `<span class="absolute top-2 right-2 bg-green-100 text-brand-green text-[10px] font-bold px-2 py-1 rounded-sm">New</span>` 
+                : '';
+
+            // The Card Template
+            return `
+                <div class="relative bg-white border border-gray-100 rounded-lg p-6 flex flex-col items-center justify-center gap-4 hover:border-brand-green hover:shadow-md transition-all cursor-pointer group">
+                ${badgeHTML}
+                <div class="text-4xl group-hover:scale-110 transition-transform duration-300">
+                    ${category.icon}
+                </div>
+                <p class="text-gray-800 text-center">
+                    ${category.name}
+                </p>
+                </div>
+            `;
+            }).join(''); // Join the array of strings into one massive block of HTML
+
+            // 4. INJECT INTO THE DOM
+            gridContainer.innerHTML = cardsHTML;
+        };
+
+        // 5. EXECUTE
+        renderCategories();
+
+
+        // 1. DATA: Top Selling Items
+        const topSellingData = [
+            { brand: "Maggi", name: "Madhur Pure & Hygienic Sulphurless Sugar...", price: "$0.48", badge: "20% off", badgeColor: "bg-brand-green", isAdded: false },
+            { brand: "Veggies", name: "Bhindi / Lady's Finger", price: "$0.89", badge: "12% off", badgeColor: "bg-brand-yellow", isAdded: false },
+            { brand: "Haldiram's", name: "Haldiram's Samosa 200g", price: "$2.56", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Veenas", name: "Veenas Idli Rice /Idly Rice (Premium Quality)", price: "$2.48", badge: "Sale", badgeColor: "bg-red-500", isAdded: false },
+            { brand: "Parle", name: "Parle-premium-rusk", price: "$2.99", badge: "10% off", badgeColor: "bg-brand-green", isAdded: false },
+            { brand: "Maggi", name: "Masala Instant Cup", price: "$1.99", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Veenas", name: "Roasted Gram Mix", price: "$3.49", badge: null, badgeColor: "", isAdded: false }
+        ];
+
+        // 2. DATA: Featured Products
+        const featuredData = [
+            { brand: "Maggi", name: "Pillsbury Atta (Export Pack)", price: "$2.59", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Veggies", name: "Nestle Nestomalt 400G", price: "$4.49", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Haldiram's", name: "BTM Jack Mackerel In Natural Juice (Tin) 425g", price: "$2.35", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Veenas", name: "Taj Mogo Chips / Frozen Cassava Fries 1kg", price: "$2.48", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Parle", name: "Taj Cassava Chips Salted 250g", price: "$3.89", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Haldiram's", name: "Methi Mathri 200g", price: "$2.99", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Veggies", name: "Fresh Mix Veg Pack", price: "$4.10", badge: "New", badgeColor: "bg-brand-yellow", isAdded: false }
+        ];
+
+        // 3. THE REUSABLE RENDER FUNCTION
+        // We pass the data array, and the ID of the HTML div we want to fill
+        //fun renderProducts(productsArray, 'top-selling-grid');
+
+        // 4. EXECUTE BOTH SECTIONS AS SLIDERS
+        initCardSlider({
+            data: topSellingData,
+            trackId: 'top-selling-grid',
+            viewportId: 'top-selling-viewport',
+            prevBtnId: 'top-selling-prev',
+            nextBtnId: 'top-selling-next'
+        });
+
+        initCardSlider({
+            data: featuredData,
+            trackId: 'featured-grid',
+            viewportId: 'featured-viewport',
+            prevBtnId: 'featured-prev',
+            nextBtnId: 'featured-next'
+        });
+
+        // 1. DATA: Deals of the Week (10 items total, here are the first 5 as an example)
+        const dealsData = [
+            { brand: "Maggi", name: "Pillsbury Atta (Export Pack)", price: "$2.59", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Veggies", name: "Nestle Nestomalt 400G", price: "$4.49", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Haldiram's", name: "BTM Jack Mackerel In Natural Juice", price: "$2.35", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Veenas", name: "Taj Mogo Chips / Frozen Cassava", price: "$2.48", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Neem", name: "jeerawan powder", price: "$3.89", badge: null, badgeColor: "", isAdded: false},
+            { brand: "Maggi", name: "Pillsbury Atta (Export Pack)", price: "$2.59", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Veggies", name: "Nestle Nestomalt 400G", price: "$4.49", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Haldiram's", name: "BTM Jack Mackerel In Natural Juice", price: "$2.35", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Veenas", name: "Taj Mogo Chips / Frozen Cassava", price: "$2.48", badge: null, badgeColor: "", isAdded: false },
+            { brand: "Neem", name: "jeerawan powder", price: "$3.89", badge: null, badgeColor: "", isAdded: false },
+            // You can add the bottom row of 5 items here too!
+        ];
+
+        // 2. RENDER THE DEALS GRID
+        renderProducts(dealsData, 'deals-grid');
+    </script>
+</body>
+</html>

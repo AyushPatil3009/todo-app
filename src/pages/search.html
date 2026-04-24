@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Page</title>
+    <link rel="stylesheet" href="../../dist/output.css">
+    <script src="../js/ui-components.js"></script>
+</head>
+<body>
+    <header class="w-full bg-white font-sans">
+  
+        <div class="max-w-7xl mx-auto px-4 py-5 flex justify-between items-center">
+            
+            <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2">
+                <img src="\src\assets\images\Group 938.png" alt="Epic Grocery Logo" class="w-8 h-8">
+                <span class="text-xl font-bold text-gray-900"><img src="\src\assets\images\logo.png"></span>
+            </div>
+            <div class="hidden md:flex items-center gap-2 text-gray-500">
+                <img src="\src\assets\images\delivery.svg" alt="Delivery" class="w-5 h-5">
+                <span class="text-sm">Free Delivery All Over UK*</span>
+            </div>
+            </div>
+
+            <div class="flex-1 max-w-2xl mx-8">
+            <div class="flex items-center bg-surface-search rounded-md px-4 py-3">
+                <input 
+                type="text" 
+                placeholder="What are you looking for ?" 
+                class="w-full bg-transparent outline-none text-sm text-gray-600 placeholder-gray-400"
+                >
+                <button>
+                <img src="\src\assets\images\search.svg" alt="Search" class="w-5 h-5">
+                </button>
+            </div>
+            </div>
+
+            <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2 cursor-pointer">
+                <span class="text-sm font-medium">My Cart(0)</span>
+                <img src="\src\assets\images\group 879.svg" alt="Cart" class="w-6 h-6">
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer">
+                <img src="\src\assets\images\group 755.svg" alt="Login" class="w-5 h-5">
+                <span class="text-sm font-medium">Login</span>
+            </div>
+            </div>
+
+        </div>
+
+        <nav class="w-full bg-nav-dark text-white">
+            <div class="max-w-7xl mx-auto flex justify-between items-center h-14 text-sm">
+            
+        <div class="relative flex items-center">
+        <select class="appearance-none bg-transparent text-white text-sm font-medium cursor-pointer outline-none pr-6 focus:ring-0">
+            <option value="all" class="text-white-900">All Categories</option>
+            <option value="fruits" class="text-white-900">Fresh Fruits</option>
+            <option value="veg" class="text-white-900">Vegetables</option>
+            <option value="dairy" class="text-white-900">Dairy & Bakery</option>
+        </select>
+        <svg class="w-4 h-4 text-white absolute right-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </div>
+
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="landing.html" class=" hover:text-brand-green  transition-colors">Home</a>
+                <a href="listing.html" class="hover:text-brand-green transition-colors">New Products</a>
+                <a href="search.html" class="text-brand-yellow hover:text-brand-green transition-colors">Search</a>
+                <a href="product.html" class="hover:text-brand-green transition-colors">Product Details</a>
+            </div>
+
+            <div class="flex items-center gap-2 pr-4">
+                <span class="text-gray-300">Delivery to</span>
+                <div class="flex items-center gap-1 font-medium">
+                <img src="\src\assets\images\union.svg" alt="Location" class="w-4 h-4">
+                <span>Berkshire, RG42 3DH</span>
+                </div>
+            </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="w-full py-12 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12">
+                <h4 class="text-base font-bold text-gray-900 mb-4">Suggested Terms</h4>
+                
+                <div class="flex flex-wrap gap-3">
+                    <button class="filter-btn border border-gray-500 hover:border-brand-green hover:text-brand-green text-gray-700 px-6 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer">Maggi</button>
+                    <button class="filter-btn border border-gray-500 hover:border-brand-green hover:text-brand-green text-gray-700 px-6 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer">Veggie</button>
+                    <button class="filter-btn border border-gray-500 hover:border-brand-green hover:text-brand-green text-gray-700 px-6 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer">Haldiram's</button>
+                    <button id="clear-filter-btn" class="border border-brand-green bg-brand-green text-white px-6 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer">Clear Filter</button>
+                </div>
+            </div>
+
+        <div>
+            <h4 class="text-base font-bold text-gray-900 mb-6">Recent Search Products</h4>
+        
+            <div id="recent-search-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            </div>
+        </div>
+
+        </div>
+    </section>
+
+    <!-- Pagination -->
+    <div class="w-full pb-16 pt-8 flex justify-center items-center bg-white">
+    <nav id="pagination-container" class="flex items-center gap-2" aria-label="Pagination">
+        </nav>
+    </div>
+
+    <!-- <script>
+        // 1. DATA ARRAYS
+        const recentSearchData = [
+            { id: 1, name: 'Veggie Chips', price: '£2.99', image: '../assets/images/veg-chips.png' },
+            { id: 2, name: 'Veggie Burger', price: '£5.49', image: '../assets/images/veg-burger.png' },
+            { id: 3, name: 'Veggie Pasta', price: '£4.99', image: '../assets/images/veg-pasta.png' },
+            { id: 4, name: 'Veggie Salad', price: '£3.99', image: '../assets/images/veg-salad.png' },
+            { id: 5, name: 'Veggie Soup', price: '£3.49', image: '../assets/images/veg-soup.png' },
+            { id: 6, name: 'Veggie Chips', price: '£2.99', image: '../assets/images/veg-chips.png' },
+            { id: 7, name: 'Veggie Burger', price: '£5.49', image: '../assets/images/veg-burger.png' },
+            { id: 8, name: 'Veggie Pasta', price: '£4.99', image: '../assets/images/veg-pasta.png' },
+            { id: 9, name: 'Veggie Salad', price: '£3.99', image: '../assets/images/veg-salad.png' },
+            { id: 10, name: 'Veggie Soup', price: '£3.49', image: '../assets/images/veg-soup.png' },
+        ];
+        renderProducts(recentSearchData, 'recent-search-grid');
+
+    </script> -->
+    <script>
+    // 1. THE MASTER LIST (Added more items to test pagination)
+    const masterSearchData = [
+        { brand: "Undefined", name: "Veggie Chips", price: "£2.99", badge: null, badgeColor: "", isAdded: false },
+        { brand: "Undefined", name: "Veggie Burger", price: "£5.49", badge: null, badgeColor: "", isAdded: false },
+        { brand: "Undefined", name: "Veggie Pasta", price: "£4.99", badge: null, badgeColor: "", isAdded: false },
+        { brand: "Maggi", name: "Maggi 2-Minute Noodles", price: "£1.50", badge: null, badgeColor: "", isAdded: false },
+        { brand: "Haldiram's", name: "Aloo Bhujia", price: "£2.00", badge: null, badgeColor: "", isAdded: false },
+        { brand: "Undefined", name: "Veggie Salad", price: "£3.99", badge: null, badgeColor: "", isAdded: false },
+        { brand: "Undefined", name: "Veggie Soup", price: "£3.49", badge: null, badgeColor: "", isAdded: false },
+        { brand: "Parle", name: "Parle-G Biscuits", price: "£1.00", badge: null, badgeColor: "", isAdded: false },
+        { brand: "Veenas", name: "Idli Rice", price: "£4.50", badge: null, badgeColor: "", isAdded: false },
+        { brand: "Maggi", name: "Maggi Hot & Sweet", price: "£2.50", badge: null, badgeColor: "", isAdded: false },
+        { brand: "Undefined", name: "Veggie Wrap", price: "£4.20", badge: null, badgeColor: "", isAdded: false },
+        { brand: "Haldiram's", name: "Moong Dal", price: "£1.80", badge: null, badgeColor: "", isAdded: false }
+    ];
+
+    // 2. STATE VARIABLES (This acts exactly like React State!)
+    let currentFilteredData = [...masterSearchData]; // Holds the data AFTER filtering
+    let currentPage = 1;
+    const itemsPerPage = 5;
+
+    // 3. GRAB HTML ELEMENTS
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const clearButton = document.getElementById('clear-filter-btn');
+    const paginationContainer = document.getElementById('pagination-container');
+
+    // 4. THE CORE UPDATE FUNCTION (The Pipeline)
+    const updateDisplay = () => {
+        // A. Calculate the slice for pagination
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        
+        // B. Slice the filtered data
+        const paginatedData = currentFilteredData.slice(startIndex, endIndex);
+
+        // C. Render the Products
+        renderProducts(paginatedData, 'recent-search-grid');
+
+        // D. Render the Pagination UI
+        renderPaginationUI();
+    };
+
+    // 5. RENDER PAGINATION BUTTONS DYNAMICALLY
+    const renderPaginationUI = () => {
+        const totalPages = Math.ceil(currentFilteredData.length / itemsPerPage);
+        
+        // If there are no products or only 1 page, clear pagination and stop
+        if (totalPages <= 1) {
+            paginationContainer.innerHTML = '';
+            return;
+        }
+
+        let paginationHTML = '';
+
+        // Previous Arrow
+        paginationHTML += `
+            <button onclick="changePage(${currentPage - 1})" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-brand-green transition-colors ${currentPage === 1 ? 'opacity-50 cursor-not-allowed pointer-events-none' : 'cursor-pointer'}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+        `;
+
+        // Page Numbers
+        for (let i = 1; i <= totalPages; i++) {
+            if (i === currentPage) {
+                // Active Page (Green Border)
+                paginationHTML += `<button class="w-8 h-8 flex items-center justify-center text-sm font-bold border border-brand-green text-brand-green rounded-sm cursor-pointer">${i}</button>`;
+            } else {
+                // Inactive Page (Gray Border)
+                paginationHTML += `<button onclick="changePage(${i})" class="w-8 h-8 flex items-center justify-center text-sm font-medium border border-gray-300 text-gray-600 hover:border-brand-green hover:text-brand-green rounded-sm cursor-pointer transition-colors">${i}</button>`;
+            }
+        }
+
+        // Next Arrow
+        paginationHTML += `
+            <button onclick="changePage(${currentPage + 1})" 
+                class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-brand-green transition-colors ${currentPage === totalPages ? 'opacity-50 cursor-not-allowed pointer-events-none' : 'cursor-pointer'}">
+            <!-- Fixed Chevron Right -->
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+            </button>
+        `;
+        paginationContainer.innerHTML = paginationHTML;
+    };
+
+    // 6. GLOBAL FUNCTION TO HANDLE PAGE CLICKS
+    // We attach this to the global window object so our injected HTML buttons can trigger it
+    window.changePage = (newPage) => {
+        currentPage = newPage;
+        updateDisplay();
+    };
+
+    // 7. THE FILTER LOGIC
+    filterButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+            const keyword = event.target.innerText.toLowerCase();
+
+            // Update our State variable with the filtered list
+            currentFilteredData = masterSearchData.filter(product => {
+                const nameMatches = product.name.toLowerCase().includes(keyword);
+                const brandMatches = product.brand.toLowerCase().includes(keyword);
+                return nameMatches || brandMatches; 
+            });
+
+            // VERY IMPORTANT: Reset back to page 1 whenever a new filter is clicked!
+            currentPage = 1; 
+            updateDisplay();
+
+            // Visual UX: Highlight the clicked button
+            filterButtons.forEach(btn => btn.classList.remove('bg-gray-200', 'border-brand-green', 'text-brand-green'));
+            event.target.classList.add('bg-gray-200', 'border-brand-green', 'text-brand-green');
+        });
+    });
+
+    // 8. THE CLEAR LOGIC
+    if (clearButton) {
+        clearButton.addEventListener('click', () => {
+            currentFilteredData = [...masterSearchData]; // Reset to full list
+            currentPage = 1; // Reset to page 1
+            updateDisplay();
+            
+            filterButtons.forEach(btn => btn.classList.remove('bg-gray-200', 'border-brand-green', 'text-brand-green'));
+        });
+    }
+
+    // 9. INITIAL KICKOFF ON PAGE LOAD
+    updateDisplay();
+    </script>
+    
+    <!-- scooter boy section  -->
+    <style>
+        @keyframes scooterRide {
+            0% {
+                left: 1rem; /* left-4 */
+            }
+            100% {
+                left: calc(100% - 5rem); /* move to right side */
+            }
+        }
+        
+        .scooter-animate {
+            animation: scooterRide 2s ease-in-out forwards !important;
+        }
+    </style>
+    <div class="w-full relative h-6 bg-[#1a1a1a] flex items-center justify-center mt-12">
+        <div class="w-full border-t border-dashed border-gray-500 mx-4"></div>
+        <img id="scooter-img" src="\src\assets\images\scooter.svg" alt="Delivery Scooter" class="absolute left-4 bottom-0 h-20 z-10 hidden sm:block cursor-pointer transition-all" onmouseover="animateScooter()" onclick="animateScooter()">
+    </div>
+    <script>
+        function animateScooter() {
+            const scooter = document.getElementById('scooter-img');
+            // Remove animation class if it exists to reset it
+            scooter.classList.remove('scooter-animate');
+            // Trigger reflow to restart animation
+            void scooter.offsetWidth;
+            // Add animation class
+            scooter.classList.add('scooter-animate');
+        }
+    </script>
+    
+    <footer class="w-full bg-[#f8f9fa] pt-16 pb-8 px-4">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        
+        <div class="flex flex-col gap-4">
+            <h4 class="text-sm font-bold text-gray-900 uppercase mb-2">Information</h4>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Store Location</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Term & Conditions</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Sitemap</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Contact Us</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Refunds & Returns</a>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <h4 class="text-sm font-bold text-gray-900 uppercase mb-2">About Us</h4>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Our Story</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">General Enquiries</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Contact Us</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">FAQs</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Terms & Conditions</a>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <h4 class="text-sm font-bold text-gray-900 uppercase mb-2">Shop</h4>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">All Products</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Special Offers</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Brands</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Grocery</a>
+            <a href="#" class="text-sm text-gray-600 hover:text-brand-green transition-colors">Daily Needs</a>
+        </div>
+
+        <div>
+            <h4 class="text-sm font-bold text-gray-900 uppercase mb-4">Newsletter</h4>
+            <p class="text-xs text-gray-500 mb-4">Register now to get updates on promotions & coupons</p>
+            
+            <div class="flex border border-gray-300 rounded overflow-hidden mb-6">
+            <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-2 text-sm outline-none bg-white">
+            <button class="bg-[#1a1a1a] hover:bg-brand-green text-white px-6 py-2 text-sm font-bold transition-colors cursor-pointer">Subscribe</button>
+            </div>
+
+            <div class="flex gap-4">
+            <img src="\src\assets\images\Fb.svg" alt="Facebook" class="w-4 h-4 cursor-pointer hover:opacity-75">
+            <img src="\src\assets\images\instagram.svg" alt="Instagram" class="w-4 h-4 cursor-pointer hover:opacity-75">
+            <img src="\src\assets\images\Youtube.svg" alt="YouTube" class="w-4 h-4 cursor-pointer hover:opacity-75">
+            <img src="\src\assets\images\linkedin.svg" alt="LinkedIn" class="w-4 h-4 cursor-pointer hover:opacity-75">
+            </div>
+        </div>
+
+        </div>
+
+        <div class="border-t border-gray-200 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-[11px] text-gray-500">
+            <strong class="text-gray-900">Epic Grocery</strong> 2021. All Rights Reserved
+        </p>
+        
+        <div class="flex items-center gap-2">
+            <span class="text-[11px] text-gray-500 mr-2">We Use Secure Payment Processing Methods</span>
+            <img src="\src\assets\images\pay-visa.svg" alt="Visa" class="h-4">
+            <img src="\src\assets\images\pay-mastercard.svg" alt="Mastercard" class="h-4">
+            <img src="\src\assets\images\pay-apple.svg" alt="Apple Pay" class="h-4">
+            <img src="\src\assets\images\pay-amex.svg" alt="Amex" class="h-4">
+        </div>
+        </div>
+
+    </div>
+    </footer>
+
+</body>
+</html>

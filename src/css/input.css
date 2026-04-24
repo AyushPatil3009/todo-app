@@ -1,0 +1,37 @@
+/* 1. Import standard Tailwind tools */
+@import "tailwindcss";
+
+
+/* THIS is how you configure colors in Tailwind v4! */
+@theme {
+  --color-brand-green: #579d2b;
+  --color-brand-yellow: #f3b007;
+  --color-nav-dark: #2b4450;
+  --color-surface-banner: #f6fbf4;
+  --color-surface-search: #f3f4f6;
+}
+
+/* 2. Define your global base styles */
+@layer base {
+  /* Headings */
+  h3 {
+    @apply font-sans text-2xl font-bold leading-[1.1];
+  }
+
+  h4 {
+    @apply font-sans text-xl font-bold leading-[1.6];
+  }
+
+  h6 {
+    @apply font-sans text-sm font-medium leading-[1.4] tracking-tight; 
+  }
+
+  /* Tell Tailwind how every paragraph should look by default */
+  p {
+    @apply font-sans text-sm font-medium leading-[2] tracking-[-0.02em];
+  }
+
+  body {
+    @apply bg-white text-gray-900 antialiased;
+  }
+}
