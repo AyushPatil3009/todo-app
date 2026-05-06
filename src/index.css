@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* 
+Since there is no tailwind.config.js anymore, 
+this is how you add your custom colors in v4! 
+*/
+
+/* THIS is how you configure colors in Tailwind v4! */
+@theme {
+  --color-brand-green: #579d2b;
+  --color-brand-yellow: #f3b007;
+  --color-nav-dark: #2b4450;
+  --color-surface-banner: #f6fbf4;
+  --color-surface-search: #f3f4f6;
+}
+
+/* 2. Define your global base styles */
+@layer base {
+  /* Headings */
+  h3 {
+    @apply font-sans text-2xl font-bold leading-[1.1];
+  }
+
+  h4 {
+    @apply font-sans text-xl font-bold leading-[1.6];
+  }
+
+  h6 {
+    @apply font-sans text-sm font-medium leading-[1.4] tracking-tight; 
+  }
+
+  /* Tell Tailwind how every paragraph should look by default */
+  p {
+    @apply font-sans text-sm font-medium leading-[2] tracking-[-0.02em];
+  }
+
+  body {
+    @apply bg-white text-gray-900 antialiased;
+  }
+}
+
+
+/* Paste this at the bottom of src/index.css */
+@keyframes scooterRide {
+    0% {
+        left: 1rem;
+    }
+    100% {
+        left: calc(100% - 5rem);
+    }
+}
+
+.scooter-animate {
+    animation: scooterRide 2s ease-in-out forwards !important;
+}
+
